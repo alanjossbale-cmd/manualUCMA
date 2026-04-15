@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de Bienvenida UCMA</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --azul-claro: #00B2FF;
+    --azul-vivo: #00A6FF;
+    --azul-oscuro: #0062FF;
+    --naranja: #F79D36;
+    --verde: #43D100;
+    --rojo: #D10606;
+  }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: #0a0f1e;
+    color: #f0f4ff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── FONDO animado ── */
+  .bg-layer {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 10% 20%, rgba(0,166,255,.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 90% 80%, rgba(0,98,255,.2) 0%, transparent 55%),
+      radial-gradient(ellipse 40% 30% at 50% 50%, rgba(67,209,0,.07) 0%, transparent 60%);
+    animation: bgPulse 8s ease-in-out infinite alternate;
+  }
+  @keyframes bgPulse {
+    from { opacity: .8; }
+    to   { opacity: 1; }
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative; z-index: 10;
+    padding: 2.5rem 1rem 1.5rem;
+    text-align: center;
+  }
+
+  .badge-top {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--azul-vivo), var(--azul-oscuro));
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    padding: .35rem 1.2rem;
+    border-radius: 50px;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 0 20px rgba(0,166,255,.4);
+  }
+
+  h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    background: linear-gradient(135deg, #fff 0%, var(--azul-claro) 50%, var(--azul-oscuro) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: .8rem;
+  }
+
+  .subtitle {
+    color: rgba(255,255,255,.55);
+    font-size: .95rem;
+    letter-spacing: .03em;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex; align-items: center; gap: 0;
+    width: 180px; margin: 1.5rem auto;
+  }
+  .divider span { flex: 1; height: 2px; }
+  .divider span:nth-child(1) { background: var(--rojo); }
+  .divider span:nth-child(2) { background: var(--naranja); }
+  .divider span:nth-child(3) { background: var(--verde); }
+  .divider span:nth-child(4) { background: var(--azul-vivo); }
+  .divider span:nth-child(5) { background: var(--azul-oscuro); }
+
+  /* ── NAV DE BOTONES ── */
+  .nav-wrapper {
+    position: relative; z-index: 10;
+    padding: .5rem 1rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .7rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .nav-btn {
+    font-family: 'Montserrat', sans-serif;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    padding: .65rem 1.1rem;
+    border-radius: 50px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, background .2s, color .2s;
+    white-space: nowrap;
+    background: rgba(255,255,255,.07);
+    color: rgba(255,255,255,.8);
+    position: relative;
+    overflow: hidden;
+  }
+  .nav-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    opacity: 0;
+    transition: opacity .2s;
+    border-radius: inherit;
+  }
+  .nav-btn:hover { transform: translateY(-2px); color: #fff; }
+  .nav-btn:hover::before { opacity: 1; }
+  .nav-btn.active { color: #fff; border-color: transparent; }
+
+  /* colores por botón */
+  .btn-quienes  { --c: var(--azul-oscuro); }
+  .btn-mision   { --c: var(--azul-vivo); }
+  .btn-vision   { --c: var(--azul-claro); }
+  .btn-oferta   { --c: var(--naranja); }
+  .btn-valores  { --c: var(--verde); }
+  .btn-instal   { --c: #7c3aed; }
+  .btn-horarios { --c: var(--rojo); }
+  .btn-servicios{ --c: #0891b2; }
+  .btn-contacto { --c: #7c3aed; }
+
+  .nav-btn::before { background: var(--c); }
+  .nav-btn.active  { background: var(--c); box-shadow: 0 4px 20px rgba(0,0,0,.35); }
+  .nav-btn:hover:not(.active) { box-shadow: 0 4px 16px rgba(0,0,0,.3); border-color: var(--c); }
+
+  /* ── CONTENIDO ── */
+  .content-area {
+    position: relative; z-index: 10;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.2rem 4rem;
+  }
+
+  .panel {
+    display: none;
+    animation: fadeUp .45s ease forwards;
+  }
+  .panel.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── TARJETA PANEL ── */
+  .card {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 20px;
+    padding: 2.2rem 2.4rem;
+    backdrop-filter: blur(12px);
+  }
+
+  .panel-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: .6rem;
+  }
+
+  .panel-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin-bottom: 1.2rem;
+    padding-bottom: .8rem;
+    border-bottom: 3px solid var(--accent, var(--azul-vivo));
+  }
+
+  .panel-body p {
+    line-height: 1.85;
+    color: rgba(255,255,255,.82);
+    font-size: .97rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Grid cards dentro del panel */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1.2rem;
+  }
+
+  .mini-card {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 14px;
+    padding: 1.1rem 1.2rem;
+    transition: transform .2s;
+  }
+  .mini-card:hover { transform: translateY(-3px); }
+  .mini-card .mc-icon { font-size: 1.6rem; margin-bottom: .5rem; }
+  .mini-card .mc-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: .88rem;
+    color: #fff;
+    margin-bottom: .3rem;
+  }
+  .mini-card .mc-body {
+    font-size: .82rem;
+    color: rgba(255,255,255,.6);
+    line-height: 1.6;
+  }
+
+  /* tabla horarios */
+  .tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+    margin-top: 1rem;
+  }
+  .tbl th {
+    background: rgba(255,255,255,.1);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    padding: .7rem .9rem;
+    text-align: left;
+  }
+  .tbl td {
+    padding: .65rem .9rem;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    color: rgba(255,255,255,.75);
+  }
+  .tbl tr:last-child td { border-bottom: none; }
+  .tbl tr:hover td { background: rgba(255,255,255,.04); }
+
+  /* pill badge */
+  .pill {
+    display: inline-block;
+    padding: .25rem .75rem;
+    border-radius: 50px;
+    font-size: .72rem;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    margin: .2rem .15rem;
+  }
+
+  /* valor card */
+  .valor-card {
+    display: flex; align-items: flex-start; gap: 1rem;
+    background: rgba(255,255,255,.05);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    margin-bottom: .8rem;
+    border-left: 4px solid var(--vc, var(--azul-vivo));
+  }
+  .valor-card .vc-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .valor-card .vc-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: .9rem;
+    color: #fff;
+    margin-bottom: .2rem;
+  }
+  .valor-card .vc-desc {
+    font-size: .82rem;
+    color: rgba(255,255,255,.6);
+    line-height: 1.6;
+  }
+
+  /* instalaciones foto-card */
+  .inst-card {
+    background: rgba(255,255,255,.06);
+    border-radius: 14px;
+    padding: 1.2rem;
+    display: flex; gap: 1rem; align-items: center;
+    margin-bottom: .8rem;
+    border: 1px solid rgba(255,255,255,.1);
+  }
+  .inst-card .inst-num {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  /* footer decorativo */
+  .wave-footer {
+    position: relative; z-index: 10;
+    text-align: center;
+    padding: 1rem;
+    color: rgba(255,255,255,.3);
+    font-size: .78rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+
+<header>
+  <div class="badge-top">Universidad &nbsp;•&nbsp; Conocimiento &nbsp;•&nbsp; Excelencia</div>
+  <h1>MANUAL DE BIENVENIDA UCMA</h1>
+  <p class="subtitle">Tu guía de inicio en la Universidad de la Comunidad</p>
+  <div class="divider">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- NAVEGACIÓN -->
+<nav class="nav-wrapper" role="navigation" aria-label="Secciones del manual">
+  <button class="nav-btn btn-quienes active" onclick="show('quienes', this)">🏫 ¿Quiénes Somos?</button>
+  <button class="nav-btn btn-mision"  onclick="show('mision', this)">🎯 Misión</button>
+  <button class="nav-btn btn-vision"  onclick="show('vision', this)">👁️ Visión</button>
+  <button class="nav-btn btn-oferta"  onclick="show('oferta', this)">📚 Oferta Académica</button>
+  <button class="nav-btn btn-valores" onclick="show('valores', this)">💡 Valores</button>
+  <button class="nav-btn btn-instal"  onclick="show('instalaciones', this)">🏛️ Instalaciones</button>
+  <button class="nav-btn btn-horarios" onclick="show('horarios', this)">⏰ Horarios</button>
+  <button class="nav-btn btn-servicios" onclick="show('servicios', this)">📌 Servicios al Estudiante</button>
+  <button class="nav-btn btn-contacto" onclick="show('contacto', this)">📞 Contacto</button>
+</nav>
+
+<!-- PANELES -->
+<main class="content-area">
+
+  <!-- QUIÉNES SOMOS -->
+  <section id="panel-quienes" class="panel active">
+    <div class="card">
+      <span class="panel-icon">🏫</span>
+      <h2 class="panel-title" style="--accent: #0062FF; color: #60a5fa;">¿Quiénes Somos?</h2>
+      <div class="panel-body">
+        <p>La <strong>Universidad UCMA</strong> es una institución de educación superior comprometida con la formación integral de profesionistas competentes, éticos y con visión global. Fundada con el propósito de democratizar el acceso al conocimiento, hemos construido una comunidad académica vibrante y diversa.</p>
+        <p>UCMA se ha consolidado como un referente educativo que combina la solidez académica con la innovación pedagógica, preparando a sus egresados para enfrentar los retos.</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <div class="mc-icon">🎓</div>
+            <div class="mc-title">+2,000 Egresados</div>
+            <div class="mc-body">Profesionistas activos en el sector público, privado y emprendimiento.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">👨‍🏫</div>
+            <div class="mc-title">Docentes Especializados</div>
+            <div class="mc-body">Cuerpo académico con posgrado y experiencia profesional comprobada.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">🤝</div>
+            <div class="mc-title">Alianzas Estratégicas</div>
+            <div class="mc-body">Convenios con empresas e instituciones nacionales e internacionales.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">🌐</div>
+            <div class="mc-title">Presencia Regional</div>
+            <div class="mc-body">Campus equipados con infraestructura de primer nivel.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISIÓN -->
+  <section id="panel-mision" class="panel">
+    <div class="card">
+      <span class="panel-icon">🎯</span>
+      <h2 class="panel-title" style="--accent: #00A6FF; color: #38bdf8;">Misión</h2>
+      <div class="panel-body">
+        <p>Formar profesionistas de excelencia mediante programas educativos de calidad, pertinentes y flexibles, que impulsen el desarrollo personal, científico, tecnológico y humanístico de nuestros estudiantes, contribuyendo activamente al progreso de la sociedad.</p>
+        <p>Nos comprometemos a ofrecer una educación centrada en el estudiante, basada en valores éticos, con enfoque en la investigación aplicada y el emprendimiento responsable, generando egresados capaces de transformar positivamente su entorno local y global.</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <div class="mc-icon">⚡</div>
+            <div class="mc-title">Educación de Calidad</div>
+            <div class="mc-body">Programas certificados y actualizados conforme a estándares nacionales e internacionales.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">🔬</div>
+            <div class="mc-title">Investigación Aplicada</div>
+            <div class="mc-body">Fomento de la investigación orientada a la solución de problemas reales.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">🌱</div>
+            <div class="mc-title">Desarrollo Integral</div>
+            <div class="mc-body">Formación humanística, deportiva y cultural como complemento académico.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">🚀</div>
+            <div class="mc-title">Emprendimiento</div>
+            <div class="mc-body">Cultura de innovación y creación de proyectos con impacto social y económico.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIÓN -->
+  <section id="panel-vision" class="panel">
+    <div class="card">
+      <span class="panel-icon">👁️</span>
+      <h2 class="panel-title" style="--accent: #00B2FF; color: #7dd3fc;">Visión</h2>
+      <div class="panel-body">
+        <p>Ser reconocida como la institución de educación superior de referencia en la región, líder en calidad educativa, innovación tecnológica e impacto social, consolidándonos como una universidad de clase mundial que inspira y transforma vidas.</p>
+        <p>Aspiramos a posicionarnos entre las principales universidades del país, con acreditaciones internacionales, programas de movilidad estudiantil activos y un ecosistema de innovación que conecte a nuestros egresados con oportunidades globales.</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <div class="mc-icon">🏆</div>
+            <div class="mc-title">Reconocimiento Nacional</div>
+            <div class="mc-body">Meta de posicionarnos entre las 50 mejores universidades del país.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">🌍</div>
+            <div class="mc-title">Proyección Internacional</div>
+            <div class="mc-body">Acreditaciones y convenios con universidades de América Latina y Europa.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">💻</div>
+            <div class="mc-title">Innovación Tecnológica</div>
+            <div class="mc-body">Campus digital con herramientas de vanguardia e inteligencia artificial.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">♻️</div>
+            <div class="mc-title">Sustentabilidad</div>
+            <div class="mc-body">Campus eco-amigable con programas de responsabilidad ambiental.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTA ACADÉMICA -->
+  <section id="panel-oferta" class="panel">
+    <div class="card">
+      <span class="panel-icon">📚</span>
+      <h2 class="panel-title" style="--accent: #F79D36; color: #fb923c;">Oferta Académica</h2>
+      <div class="panel-body">
+        <p>UCMA ofrece una amplia gama de programas educativos diseñados para responder a las demandas del mercado laboral actual. Nuestras licenciaturas, posgrados y diplomados están estructurados con un enfoque práctico y orientado a competencias.</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <div class="mc-icon">💼</div>
+            <div class="mc-title">Administración de Empresas</div>
+            <div class="mc-body">Forma líderes con visión estratégica, financiera y de negocios internacionales.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">⚖️</div>
+            <div class="mc-title">Derecho</div>
+            <div class="mc-body">Abogados comprometidos con la justicia, los derechos humanos y el estado de derecho.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">🖥️</div>
+            <div class="mc-title">Sistemas Computacionales</div>
+            <div class="mc-body">Ingenieros en tecnología con habilidades en IA, ciberseguridad y desarrollo de software.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">🏥</div>
+            <div class="mc-title">Estomatología Odontología</div>
+            <div class="mc-body">Profesionales de la salud con vocación, ética y conocimientos clínicos de vanguardia.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">📊</div>
+            <div class="mc-title">Contaduría</div>
+            <div class="mc-body">Contadores con dominio fiscal, financiero y de auditoría en contextos nacionales.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">🎨</div>
+            <div class="mc-title">Pedagogía</div>
+            <div class="mc-body">Desarrolla educadores con pensamiento pedagógico, liderazgo académico y enfoque humanista.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">🏪</div>
+            <div class="mc-title">Mercadotecnia</div>
+            <div class="mc-body">Prepara líderes en mercadotecnia con enfoque digital, analítico y orientado a resultados.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">🧠</div>
+            <div class="mc-title">Psicologías Clinica</div>
+            <div class="mc-body">Forma expertos en psicología clínica con pensamiento crítico y habilidades de intervención profesional.div>
+          </div>
+        </div>
+        <p style="margin-top: 1.2rem;">
+          <span class="pill" style="background: rgba(247,157,54,.2); color: #F79D36; border: 1px solid rgba(247,157,54,.3);">Licenciaturas</span>
+          <span class="pill" style="background: rgba(0,166,255,.15); color: #00A6FF; border: 1px solid rgba(0,166,255,.3);">Maestrías</span>
+          <span class="pill" style="background: rgba(67,209,0,.15); color: #43D100; border: 1px solid rgba(67,209,0,.3);">Diplomados</span>
+          <span class="pill" style="background: rgba(209,6,6,.15); color: #ff6b6b; border: 1px solid rgba(209,6,6,.3);">Educación Continua</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALORES -->
+  <section id="panel-valores" class="panel">
+    <div class="card">
+      <span class="panel-icon">💡</span>
+      <h2 class="panel-title" style="--accent: #43D100; color: #86efac;">Valores</h2>
+      <div class="panel-body">
+        <p>Los valores institucionales de UCMA son el fundamento de nuestra cultura organizacional y el eje rector de la formación de nuestros estudiantes:</p>
+        <div class="valor-card" style="--vc: #0062FF;">
+          <div class="vc-icon">🏅</div>
+          <div><div class="vc-title">Excelencia</div><div class="vc-desc">Búsqueda constante de la calidad en todas nuestras actividades académicas, administrativas y de vinculación, superando las expectativas de la comunidad educativa.</div></div>
+        </div>
+        <div class="valor-card" style="--vc: #43D100;">
+          <div class="vc-icon">⚖️</div>
+          <div><div class="vc-title">Integridad</div><div class="vc-desc">Actuamos con honestidad, transparencia y coherencia entre lo que pensamos, decimos y hacemos, forjando confianza en cada interacción.</div></div>
+        </div>
+        <div class="valor-card" style="--vc: #F79D36;">
+          <div class="vc-icon">🤲</div>
+          <div><div class="vc-title">Responsabilidad Social</div><div class="vc-desc">Compromiso genuino con el bienestar de la comunidad, el medio ambiente y el desarrollo sostenible de nuestra región y país.</div></div>
+        </div>
+        <div class="valor-card" style="--vc: #00B2FF;">
+          <div class="vc-icon">🔭</div>
+          <div><div class="vc-title">Innovación</div><div class="vc-desc">Fomentamos la creatividad, el pensamiento crítico y la adopción de nuevas tecnologías para resolver problemas con soluciones originales y efectivas.</div></div>
+        </div>
+        <div class="valor-card" style="--vc: #D10606;">
+          <div class="vc-icon">🌈</div>
+          <div><div class="vc-title">Respeto e Inclusión</div><div class="vc-desc">Valoramos la diversidad en todas sus formas, promoviendo un entorno seguro, igualitario y libre de discriminación para toda nuestra comunidad universitaria.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALACIONES -->
+  <section id="panel-instalaciones" class="panel">
+    <div class="card">
+      <span class="panel-icon">🏛️</span>
+      <h2 class="panel-title" style="--accent: #7c3aed; color: #c4b5fd;">Instalaciones</h2>
+      <div class="panel-body">
+        <p>Nuestras instalaciones han sido diseñadas para brindar el mejor ambiente de aprendizaje, combinando funcionalidad, tecnología y confort en cada espacio.</p>
+        <div class="inst-card">
+          <div class="inst-num" style="background: linear-gradient(135deg, #0062FF, #00A6FF);">01</div>
+          <div><div class="mc-title">Aulas</div><div class="mc-body">Aulas equipadas con pizarrones, proyectores, sistema de audio y conectividad Wi-Fi.</div></div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-num" style="background: linear-gradient(135deg, #43D100, #0062FF);">02</div>
+          <div><div class="mc-title">Biblioteca y Centro de Información</div><div class="mc-body">Acervo físico con acceso salas de estudio individual y grupal, y zonas de lectura.</div></div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-num" style="background: linear-gradient(135deg, #F79D36, #D10606);">03</div>
+          <div><div class="mc-title">Laboratorios Especializados</div><div class="mc-body">Laboratorios de cómputo y clinico disponible para prácticas.</div></div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-num" style="background: linear-gradient(135deg, #7c3aed, #00B2FF);">04</div>
+          <div><div class="mc-title">Área Deportiva y Cultural</div><div class="mc-body">Cancha de soccer, eventos estudiantiles.</div></div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-num" style="background: linear-gradient(135deg, #D10606, #F79D36);">05</div>
+          <div><div class="mc-title">Cafetería y Espacios de Convivencia</div><div class="mc-body">Cafetería con opciones saludables, áreas verdes de descanso, zona de trabajo colaborativo.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORARIOS -->
+  <section id="panel-horarios" class="panel">
+    <div class="card">
+      <span class="panel-icon">⏰</span>
+      <h2 class="panel-title" style="--accent: #D10606; color: #fca5a5;">Horarios</h2>
+      <div class="panel-body">
+        <p>UCMA ofrece flexibilidad horaria para adaptarse a las necesidades de sus estudiantes. Los programas se imparten en distintos turnos:</p>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Turno</th>
+              <th>Horario</th>
+              <th>Días</th>
+              <th>Modalidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>🌅 Matutino</td>
+              <td>07:00 – 14:00 hrs</td>
+              <td>Lun – Vie</td>
+              <td><span class="pill" style="background: rgba(67,209,0,.15); color: #43D100; border: 1px solid rgba(67,209,0,.3);">Presencial</span></td>
+            </tr>
+            <tr>
+              <td>🌞 Vespertino</td>
+              <td>14:00 – 18:00 hrs</td>
+              <td>Lun – Vie</td>
+              <td><span class="pill" style="background: rgba(67,209,0,.15); color: #43D100; border: 1px solid rgba(67,209,0,.3);">Presencial</span></td>
+            </tr>
+            <tr>
+              <td>📅 Sabatino</td>
+              <td>Mixtos</td>
+              <td>Sábados</td>
+              <td><span class="pill" style="background: rgba(247,157,54,.15); color: #F79D36; border: 1px solid rgba(247,157,54,.3);">Semipresencial</span></td>
+            </tr>
+            <tr>
+              <td>💻 En Línea</td>
+              <td>07:00 - 21:00</td>
+              <td>Lun – Dom</td>
+              <td><span class="pill" style="background: rgba(0,98,255,.15); color: #60a5fa; border: 1px solid rgba(0,98,255,.3);">Virtual</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top: 1.2rem; font-size: .85rem; color: rgba(255,255,255,.5);">* Los horarios pueden variar según el programa académico. Consulta a tu coordinador de carrera para más detalles.</p>
+        <div class="grid-2" style="margin-top: 1.2rem;">
+          <div class="mini-card">
+            <div class="mc-icon">🏢</div>
+            <div class="mc-title">Oficinas Escolares</div>
+            <div class="mc-body">Lunes a Viernes: 8:00 – 20:00 hrs · Sábados: 9:00 – 14:00 hrs</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">📖</div>
+            <div class="mc-title">Biblioteca</div>
+            <div class="mc-body">Lunes a Viernes: 7:00 – 18:00 hrs · Sábados: 7:00 – 15:00 hrs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS AL ESTUDIANTE -->
+  <section id="panel-servicios" class="panel">
+    <div class="card">
+      <span class="panel-icon">📌</span>
+      <h2 class="panel-title" style="--accent: #0891b2; color: #67e8f9;">Servicios al Estudiante</h2>
+      <div class="panel-body">
+        <p>En UCMA contamos con una amplia red de servicios diseñados para acompañarte en cada etapa de tu trayectoria universitaria:</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <div class="mc-icon">🧠</div>
+            <div class="mc-title">Tutoría Académica</div>
+            <div class="mc-body">Programa de acompañamiento personalizado con asesores académicos para garantizar tu éxito escolar.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">💼</div>
+            <div class="mc-title">Bolsa de Trabajo</div>
+            <div class="mc-body">Vinculación con empresas e instituciones para prácticas profesionales, servicio social y empleo.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">🏦</div>
+            <div class="mc-title">Becas y Financiamiento</div>
+            <div class="mc-body">Programas de becas académicas, deportivas y socioeconómicas. Convenios con instituciones bancarias.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">🩺</div>
+            <div class="mc-title">Servicio Médico</div>
+            <div class="mc-body">Atención médica básica y orientación en salud disponible en campus durante el horario escolar.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">🎭</div>
+            <div class="mc-title">Actividades Culturales</div>
+            <div class="mc-body">Exposiciones culturales dentro del campus, presentacion de proyectos creativos de alumnos, celebraciones tradicionales, actividades con impacto social.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">⚽</div>
+            <div class="mc-title">Deporte y Recreación</div>
+            <div class="mc-body">Equipos representativos, ligas internas y torneos interuniversitarios.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">📱</div>
+            <div class="mc-title">Plataforma Digital</div>
+            <div class="mc-body">Acceso a calificaciones, horarios, trámites y recursos educativos desde tu celular o computadora.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+<section id="panel-contacto" class="panel">
+    <div class="card">
+      <span class="panel-icon">📞</span>
+      <h2 class="panel-title" style="--accent: #7c3aed; color: #c4b5fd;">Contacto</h2>
+      <div class="panel-body">
+        <p>Estamos aquí para ayudarte. Puedes comunicarte con nosotros por cualquiera de estos medios:</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <div class="mc-icon">📍</div>
+            <div class="mc-title">Dirección</div>
+            <div class="mc-body">UCMA Universidad, Manuel Ávila Camacho S/N, Colonial del Tepeyac, Santiago Tepalcapa, 54743 Estado de Mexico, Méx.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">📞</div>
+            <div class="mc-title">Teléfono</div>
+            <div class="mc-body">55 5893 7635</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">✉️</div>
+            <div class="mc-title">Correo</div>
+            <div class="mc-body">informes@ucma.edu.mx</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">💬</div>
+            <div class="mc-title">WhatsApp</div>
+            <div class="mc-body">55 9876-5432 · Atención en línea disponible</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wave-footer">
+  © 2025 UCMA — Universidad de la Comunidad de México y América · Todos los derechos reservados
+</footer>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+    document.querySelector('.content-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
+</body>
+</html>
